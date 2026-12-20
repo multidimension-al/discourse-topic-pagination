@@ -18,6 +18,7 @@ en:
         page_label: "Page %{page}"
         previous: "Previous page"
         next: "Next page"
+        continue: "Continue to page %{page} of %{total}"
         jump_title: "Go to a page"
         jump_label: "Page number"
         jump_hint: "1 to %{total}"

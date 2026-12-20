@@ -94,6 +94,25 @@ export default class TopicPaginationNav extends Component {
       : this.pager.hrefFor(this.pager.page + 1);
   }
 
+  // On a phone the page line is two small chevrons, which does not say
+  // "there is more to read". A full-width link under the last post does.
+  get showContinue() {
+    return !!(
+      this.active &&
+      !this.isTop &&
+      this.compact &&
+      this.pager.totalPages > 1 &&
+      this.nextHref
+    );
+  }
+
+  get continueText() {
+    return i18n("topic_pagination.nav.continue", {
+      page: formatNumber(this.pager.page + 1),
+      total: formatNumber(this.pager.totalPages),
+    });
+  }
+
   get navLabel() {
     return i18n(
       this.isTop
@@ -170,6 +189,20 @@ export default class TopicPaginationNav extends Component {
   }
 
   <template>
+    {{#if this.showContinue}}
+      <a
+        class="btn btn-primary topic-pagination-continue"
+        href={{this.nextHref}}
+        rel="next"
+        {{on "click" (fn this.navigate (inc this.pager.page))}}
+      >
+        <span
+          class="topic-pagination-continue__label"
+        >{{this.continueText}}</span>
+        {{dIcon "chevron-right"}}
+      </a>
+    {{/if}}
+
     {{#if this.showBar}}
       <div
         aria-busy={{if this.pager.loading "true" "false"}}

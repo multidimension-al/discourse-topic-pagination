@@ -33,7 +33,9 @@ More screenshots: [Go to page](docs/screenshots/go-to-page.png),
 - **Familiar page controls.** A line of page links above the posts
   (‹ 1 … 10 11 12 13 14 … 65 ›), and below them Reply, "1,284 posts • Page
   12 of 65" and the same links. The topic timeline gains ‹ *Page X of Y* ›, and
-  clicking *Page X of Y* opens a Go to page box.
+  clicking *Page X of Y* opens a Go to page box. On phones, where the
+  links collapse to ‹ *Page X of Y* ›, a full-width "Continue to page 13 of
+  65" button follows the last post of every page but the last.
 - **Links keep working.** Page links are ordinary post permalinks, so they
   open in a new tab, can be shared, and work on subfolder installs. Unread,
   last read, notifications, bookmarks, search results, quotes and the

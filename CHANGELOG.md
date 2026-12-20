@@ -26,3 +26,5 @@ First public release.
   (2026.8 is supported but tested by hand).
 - Posts numbered below 1, which another plugin may place before the opening
   post, are shown above page 1 and take no page slot.
+- On phones, a full-width "Continue to page X of Y" button follows the last
+  post of every page except the last.

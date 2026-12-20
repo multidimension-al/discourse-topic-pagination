@@ -344,3 +344,20 @@
     pointer-events: none;
   }
 }
+
+// Phones only: the way on to the next page, directly under the last post.
+.topic-pagination-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: 100%;
+  margin: 1em 0 0;
+  padding-block: 0.75em;
+  box-sizing: border-box;
+  font-size: var(--font-0);
+
+  .d-icon {
+    margin: 0;
+  }
+}

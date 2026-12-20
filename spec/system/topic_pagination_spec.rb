@@ -32,6 +32,7 @@ describe "Topic pagination" do
       visit(url_for(43))
       expect(pager).to have_posts(41..60)
       expect(pager).to have_summary("65 posts • Page 3 of 4")
+      expect(page).to have_no_css(".topic-pagination-continue")
 
       pager.click_previous
       expect(pager).to have_posts(21..40)
@@ -213,6 +214,23 @@ describe "Topic pagination" do
       expect(pager).to have_posts(1..100)
       pager.click_next
       expect(pager).to have_posts(101..125)
+    end
+  end
+
+  context "with a member who chose pages, on a phone", mobile: true do
+    before do
+      paginate(member)
+      sign_in(member)
+    end
+
+    it "offers the next page under the last post, except on the last page" do
+      visit(url_for(43))
+      expect(pager).to have_posts(41..60)
+
+      find(".topic-pagination-continue", text: "Continue to page 4 of 4").click
+      expect(pager).to have_posts(61..65)
+      expect(page).to have_current_path(url_for(61))
+      expect(page).to have_no_css(".topic-pagination-continue")
     end
   end
 
