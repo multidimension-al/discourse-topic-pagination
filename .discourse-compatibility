@@ -1,0 +1,11 @@
+# Pins older Discourse versions to the last commit of this plugin that
+# supports them. Discourse reads this file when it installs or updates the
+# plugin, and checks out the matching ref instead of the default branch.
+#
+# Format, one entry per line:
+#
+#   < 2027.1.0: 0123abc
+#
+# which means "a Discourse older than 2027.1.0 gets commit 0123abc". Add an
+# entry in the same change that makes the default branch depend on a newer
+# Discourse. See docs/compatibility.md.

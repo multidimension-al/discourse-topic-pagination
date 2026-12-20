@@ -1,0 +1,49 @@
+discourse_topic_pagination:
+  topic_pagination_enabled:
+    default: true
+    client: true
+  topic_pagination_default_mode:
+    type: enum
+    default: auto
+    client: true
+    choices:
+      - continuous
+      - paginated
+      - auto
+  topic_pagination_auto_threshold:
+    type: integer
+    default: 100
+    min: 1
+    max: 100000
+    client: true
+  topic_pagination_allow_member_choice:
+    default: true
+    client: true
+  topic_pagination_default_page_size:
+    type: integer
+    default: 20
+    client: true
+    validator: "DiscourseTopicPagination::DefaultPageSizeValidator"
+  topic_pagination_allowed_page_sizes:
+    type: list
+    list_type: compact
+    default: "10|15|20|25|50|100"
+    client: true
+    validator: "DiscourseTopicPagination::AllowedPageSizesValidator"
+  topic_pagination_allow_member_page_size:
+    default: true
+    client: true
+  topic_pagination_page_links:
+    type: enum
+    default: both
+    client: true
+    choices:
+      - both
+      - bottom
+      - top
+  topic_pagination_show_topic_switch:
+    default: true
+    client: true
+  topic_pagination_show_timeline:
+    default: true
+    client: true

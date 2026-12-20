@@ -1,0 +1,20 @@
+en:
+  site_settings:
+    topic_pagination_enabled: "Enable topic pagination. Off restores the native topic reader for everyone and hides all of this plugin's controls; members' saved choices are kept."
+    topic_pagination_default_mode: "How ordinary topics are read by guests and by members who have not chosen for themselves: one continuous stream, numbered pages, or auto (pages only for topics longer than the auto threshold)."
+    topic_pagination_auto_threshold: "For readers in auto mode, topics with more than this many posts open in pages; shorter topics scroll continuously. Decided each time a topic opens; a reader's saved choice is never changed."
+    topic_pagination_allow_member_choice: "Let members choose their own reading mode (auto, pages or continuous) in Preferences → Interface. Off applies the default mode to everyone without deleting saved choices."
+    topic_pagination_default_page_size: "Posts per page for paginated reading, counting the opening post. Must be one of the allowed page sizes."
+    topic_pagination_allowed_page_sizes: "Page sizes members can pick from. Whole numbers from 1 to 100; must include the default page size."
+    topic_pagination_allow_member_page_size: "Let members choose their own page size. Off uses the default page size for everyone."
+    topic_pagination_page_links: "Where a paginated topic lists its page links: above and below the posts, or only one of them. The bottom line also shows the post count and the current page."
+    topic_pagination_show_topic_switch: "Show the reading mode menu in the topic timeline to members who are allowed to choose their mode. They can always change it in Preferences → Interface."
+    topic_pagination_show_timeline: "Keep the topic timeline on paginated topics, with the current page, Previous/Next and a Go to page box. When off, paginated topics show the compact progress control instead."
+    errors:
+      topic_pagination_allowed_sizes_invalid: "Enter up to %{count} different whole numbers from 1 to %{max}."
+      topic_pagination_allowed_sizes_missing_default: "The list must keep the default page size (%{size}). Change the default page size first."
+      topic_pagination_default_size_not_allowed: "The default page size must be one of the allowed page sizes: %{sizes}."
+  topic_pagination:
+    errors:
+      locked: "This topic navigation preference is set by the site and cannot be changed."
+      invalid: "That topic navigation preference is not available. Choose one of the listed options."

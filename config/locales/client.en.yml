@@ -1,0 +1,63 @@
+en:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_topic_pagination: "Topic pagination"
+  js:
+    topic_pagination:
+      incompatible_notice: "Topic pagination is switched off because this version of Discourse changed something the plugin depends on. Topics are using the standard reader. Update the plugin, or see its compatibility notes. Only admins see this message."
+      nav:
+        label_top: "Topic pages"
+        label_bottom: "Topic pages, end of page"
+        label_timeline: "Topic pages, timeline"
+        post_count:
+          one: "%{formattedCount} post"
+          other: "%{formattedCount} posts"
+        page_of: "Page %{page} of %{total}"
+        page_label: "Page %{page}"
+        previous: "Previous page"
+        next: "Next page"
+        jump_title: "Go to a page"
+        jump_label: "Page number"
+        jump_hint: "1 to %{total}"
+        go: "Go"
+        jump_invalid: "Enter a page number from 1 to %{total}."
+        loading: "Loading page…"
+        error: "This page couldn't be loaded. Check your connection and try again."
+        error_access: "This page couldn't be loaded because you no longer have access to part of this topic. Reload the topic to continue."
+        retry: "Retry"
+        new_replies: "New replies on page %{page}"
+        reply: "Reply"
+      switch:
+        label: "Reading mode"
+        title: "Reading mode: %{mode}. Change how you read all topics."
+        continuous: "Continuous"
+        paginated: "Pages"
+        auto: "Auto"
+        continuous_description: "Load posts as you scroll"
+        paginated_description: "Numbered pages with a definite end"
+        auto_description:
+          one: "Pages for topics over %{count} post, scrolling for shorter ones"
+          other: "Pages for topics over %{count} posts, scrolling for shorter ones"
+        applies_everywhere: "Applies to all topics. Also in Preferences → Interface."
+        save_failed: "Your reading mode wasn't changed: %{reason} Try again in a moment."
+      preferences:
+        title: "Topic navigation"
+        mode_label: "Read topics as"
+        mode_continuous: "Continuous (load posts as you scroll)"
+        mode_paginated: "Pages (numbered pages with a definite end)"
+        mode_auto:
+          one: "Auto (pages for topics over %{count} post, scrolling for shorter ones)"
+          other: "Auto (pages for topics over %{count} posts, scrolling for shorter ones)"
+        inherit_mode: "Site default — %{mode}"
+        size_label: "Posts per page"
+        inherit_size:
+          one: "Site default — %{count} post"
+          other: "Site default — %{count} posts"
+        size_option:
+          one: "%{count} post"
+          other: "%{count} posts"
+        instructions: "Saved to your account and used on all your devices. Personal messages and filtered views always use continuous reading."
+        saved: "Saved."
+        save_failed: "Your topic navigation wasn't saved: %{reason} Your previous choice is still in effect."

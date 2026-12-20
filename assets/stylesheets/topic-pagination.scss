@@ -1,0 +1,346 @@
+// Core variables only, so light, dark and custom colour schemes all apply.
+.topic-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em 1em;
+  max-width: calc(
+    var(--topic-body-width) + var(--topic-avatar-width) +
+      (var(--topic-body-width-padding) * 2)
+  );
+  font-size: var(--font-down-1);
+
+  // Top: one quiet line of page links, no rule or label.
+  &--top {
+    margin: 0 0 0.5em;
+  }
+
+  // Bottom: a classic forum footer line. Reply on the left, post count, current
+  // page and links on the right.
+  &--bottom {
+    margin: 1em 0;
+    padding-block: 0.75em;
+    border-top: 1px solid var(--primary-low);
+    justify-content: space-between;
+
+    .topic-pagination__nav {
+      margin-inline-start: auto;
+    }
+  }
+
+  &--loading {
+    opacity: 0.7;
+  }
+
+  &__reply {
+    font-size: var(--font-0);
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35em 0.75em;
+  }
+
+  &__summary {
+    display: inline-flex;
+    gap: 0.4em;
+    color: var(--primary-medium);
+    white-space: nowrap;
+  }
+
+  &__pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9em;
+    height: 1.9em;
+    padding: 0 0.4em;
+    border-radius: var(--d-border-radius);
+    color: var(--tertiary);
+    line-height: 1;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--tertiary-very-low);
+    }
+
+    &.--current {
+      background: var(--tertiary);
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    .d-icon {
+      font-size: var(--font-down-1);
+    }
+  }
+
+  &__gap {
+    padding: 0 0.2em;
+    color: var(--primary-medium);
+  }
+
+  // Phones: "‹ Page 15 of 32 ›", the label opening Go to page; bigger targets.
+  &--compact {
+    .topic-pagination__link {
+      min-width: 2.5em;
+      height: 2.5em;
+    }
+
+    .topic-pagination-jump__trigger {
+      height: 2.5em;
+    }
+  }
+}
+
+.topic-pagination-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 1em;
+
+  &__error {
+    color: var(--danger);
+  }
+}
+
+.topic-pagination-new-replies {
+  margin: 0 0 1em;
+  padding: 0.5em 0.75em;
+  background: var(--tertiary-very-low);
+  border-radius: var(--d-border-radius);
+}
+
+.topic-pagination-preferences {
+  .controls + .controls {
+    margin-top: 0.75em;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.25em;
+  }
+
+  &__status:empty {
+    display: none;
+  }
+}
+
+// Core positions the timeline's footer row absolutely and lets it grow with
+// its content. Holding it to the timeline's width keeps a long "Page 64 of
+// 65" from pushing the page sideways in a narrow window.
+.timeline-footer-controls:has(> .topic-pagination-timeline) {
+  width: 100%;
+}
+
+.topic-pagination-timeline {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  margin-block-start: var(--space-2);
+
+  // Previous, "Page X of Y", Next. The label wraps onto a second line
+  // before the row can outgrow the timeline.
+  &__pages {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto) auto;
+    align-items: center;
+    gap: var(--space-1);
+    max-width: 100%;
+
+    &[aria-busy="true"] {
+      opacity: 0.7;
+    }
+
+    .--disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+
+  .topic-pagination-jump__trigger,
+  .topic-pagination-mode__trigger {
+    padding-inline: 0.4em;
+    color: var(--primary-high);
+  }
+
+  .topic-pagination-jump__trigger {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .topic-pagination-mode__trigger {
+    white-space: nowrap;
+  }
+
+  .topic-pagination-mode__trigger .d-icon {
+    color: var(--primary-medium);
+  }
+
+  // The narrowest timelines: the label takes its own line above the arrows.
+  @container (max-width: 9em) {
+    &__pages {
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+
+    .topic-pagination-jump__trigger {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-inline: 0;
+      text-align: start;
+    }
+  }
+}
+
+// The Go to page popover.
+.topic-pagination-jump {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 0.75em;
+  min-width: 12em;
+
+  &__label {
+    margin: 0;
+    font-weight: bold;
+  }
+
+  &__row {
+    display: flex;
+    gap: 0.35em;
+  }
+
+  input[type="number"].topic-pagination-jump__input {
+    width: 6em;
+    margin: 0;
+  }
+
+  &__hint,
+  &__error {
+    margin: 0;
+    font-size: var(--font-down-1);
+  }
+
+  &__hint {
+    color: var(--primary-medium);
+  }
+
+  &__error {
+    color: var(--danger);
+  }
+}
+
+// The reading mode menu.
+.topic-pagination-mode {
+  width: 19em;
+  max-width: calc(100vw - 2em);
+
+  // On phones the menu opens as a bottom sheet, which it fills.
+  .fk-d-menu-modal & {
+    width: auto;
+    max-width: none;
+  }
+
+  .dropdown-menu {
+    margin: 0;
+  }
+
+  // Specific enough to beat core's fixed-height, unpadded dropdown buttons.
+  .dropdown-menu .topic-pagination-mode__option.btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0.5em 0.75em;
+    text-align: start;
+
+    // .btn is nowrap; the descriptions need to wrap inside the menu.
+    white-space: normal;
+
+    &.--selected .topic-pagination-mode__name {
+      font-weight: bold;
+    }
+  }
+
+  &__check {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1.25em;
+    color: var(--tertiary);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+    min-width: 0;
+    line-height: var(--line-height-medium);
+  }
+
+  &__name {
+    color: var(--primary);
+  }
+
+  &__description {
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+
+  &__hint,
+  &__error {
+    margin: 0;
+    padding: 0.5em 0.75em;
+    border-top: 1px solid var(--primary-low);
+    font-size: var(--font-down-1);
+  }
+
+  &__hint {
+    color: var(--primary-medium);
+    text-wrap: balance;
+  }
+
+  &__error {
+    color: var(--danger);
+  }
+}
+
+// At the end of a topic core docks the timeline and fades out its footer row,
+// since the topic's own Reply and notification buttons are right below. The
+// page and reading mode controls have no copy there, so they stay; core's
+// own buttons in the row still fade as before.
+.timeline-container.timeline-docked-bottom
+  .timeline-footer-controls:has(> .topic-pagination-timeline) {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: auto;
+
+  // Some of core's controls are display: contents wrappers, which ignore
+  // opacity, so their children are faded too.
+  > :not(.topic-pagination-timeline),
+  > :not(.topic-pagination-timeline) > * {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

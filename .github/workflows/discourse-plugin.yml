@@ -1,0 +1,35 @@
+name: Discourse Plugin
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  # The plugin depends on parts of Discourse that can change without notice,
+  # so the suite also runs every day against that day's Discourse.
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+
+  # Supported Discourse releases that have no d-compat branch of their own.
+  # 2026.8 is not listed: its JavaScript dependencies no longer install on
+  # the Node version in Discourse's current CI image.
+  # Skipped for changes to a d-compat branch, which the job above already
+  # tests against that branch's release.
+  releases:
+    if: ${{ !startsWith(github.base_ref, 'd-compat/') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        core_ref:
+          - release/2026.11
+          - release/2026.10
+          - release/2026.9
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      core_ref: ${{ matrix.core_ref }}
+      skip_linting: true
