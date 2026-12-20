@@ -196,7 +196,8 @@ export default class TopicPaginationService extends Service {
    */
   lookupPage(topicId, { pageSize, postNumber, page, background = false }) {
     const data = { per_page: pageSize };
-    if (postNumber) {
+    // A post numbered 0 is a real anchor (it maps to page 1), not a missing one.
+    if (postNumber != null) {
       data.post_number = postNumber;
     } else {
       data.page = page;

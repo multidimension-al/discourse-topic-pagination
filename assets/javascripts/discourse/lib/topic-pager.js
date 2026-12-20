@@ -1,6 +1,6 @@
 import { tracked } from "@glimmer/tracking";
 import { getOwner } from "@ember/owner";
-import { schedule } from "@ember/runloop";
+import { cancel, schedule } from "@ember/runloop";
 import { headerOffset } from "discourse/lib/offset-calculator";
 import DiscourseURL from "discourse/lib/url";
 import { clampPage, totalPages } from "./topic-pagination-math.js";
@@ -63,6 +63,7 @@ export default class TopicPager {
   #lastLookup = null;
   #previousPageIds = [];
   #unpagedFromLookups = new Set();
+  #pushedUrl = null;
 
   /** Visible count reported by the server, used where core sends no stream. */
   @tracked _serverCount = 0;
@@ -218,7 +219,12 @@ export default class TopicPager {
     if (token !== this.#token) {
       return;
     }
-    await this.#show(lookup, token, { postNumber });
+    const shown = await this.#show(lookup, token, { postNumber });
+    if (shown && this.#pushedUrl?.postNumber === postNumber) {
+      this.#cancelCoreReplace();
+      DiscourseURL.replaceState(this.#pushedUrl.url);
+    }
+    this.#pushedUrl = null;
   }
 
   /**
@@ -256,7 +262,12 @@ export default class TopicPager {
 
     const url = this.topic.urlForPostNumber(postNumber);
     if (page !== this.page) {
+      // Core debounces a URL update while the reader scrolls. One still
+      // pending from the old page would land on the entry pushed here, so
+      // Forward would later return to the old page.
+      this.#cancelCoreReplace();
       DiscourseURL.pushState(url);
+      this.#pushedUrl = { url, postNumber };
     }
     DiscourseURL.routeTo(url, { keepFilter: true, skipIfOnScreen: false });
   }
@@ -606,6 +617,14 @@ export default class TopicPager {
       });
     }
     return true;
+  }
+
+  #cancelCoreReplace() {
+    const route = getOwner(this.postStream)?.lookup("route:topic");
+    if (route?.scheduledReplace) {
+      cancel(route.scheduledReplace);
+      route.scheduledReplace = null;
+    }
   }
 
   #anchorTop(postNumber) {

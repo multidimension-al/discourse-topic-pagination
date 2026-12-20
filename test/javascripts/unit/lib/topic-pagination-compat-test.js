@@ -27,6 +27,7 @@ module("Unit | Lib | topic-pagination-compat", function () {
     assert.deepEqual(missingPostStreamMembers(null), ["PostStream"]);
     assert.deepEqual(missingUrlMembers({ routeTo() {} }), [
       "DiscourseURL.pushState",
+      "DiscourseURL.replaceState",
       "DiscourseURL.jumpToPost",
     ]);
   });

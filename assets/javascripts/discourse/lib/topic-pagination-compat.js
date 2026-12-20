@@ -50,6 +50,7 @@ export const REQUIRED_FIELDS = Object.freeze(["stream", "posts"]);
 /** Core's same-topic navigation, which page changes are routed through. */
 export const REQUIRED_URL_METHODS = Object.freeze([
   "pushState",
+  "replaceState",
   "routeTo",
   "jumpToPost",
 ]);

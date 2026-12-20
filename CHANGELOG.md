@@ -28,3 +28,6 @@ First public release.
   post, are shown above page 1 and take no page slot.
 - On phones, a full-width "Continue to page X of Y" button follows the last
   post of every page except the last.
+- Fixed: after changing page, Forward could return to the page just left
+  when the change happened right after scrolling.
+- Fixed: a post numbered 0 is accepted as the anchor of a page lookup.
